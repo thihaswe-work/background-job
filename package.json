@@ -1,17 +1,21 @@
 {
   "name": "background-job-example",
   "version": "1.0.0",
-  "description": "",
+  "description": "A demo project for background job processing with Bull (Redis-backed queue) and Bull Board dashboard",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": ["bull", "queue", "redis", "background-jobs", "express", "bull-board"],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@bull-board/express": "^6.14.2",
+    "@bull-board/api": "^8.1.2",
+    "@bull-board/express": "^8.1.2",
     "bull": "^4.16.5",
-    "express": "^5.1.0"
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1"
   }
 }

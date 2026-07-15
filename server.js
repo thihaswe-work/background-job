@@ -27,6 +27,7 @@ const path = require("path");
 const { createBullBoard } = require("@bull-board/api");
 const { BullAdapter } = require("@bull-board/api/bullAdapter");
 const { ExpressAdapter } = require("@bull-board/express");
+require("dotenv").config();
 
 const app = express();
 app.use(express.json());
@@ -42,7 +43,7 @@ createBullBoard({
 });
 
 // Use the adapter router directly
-app.use("/admin/queues", serverAdapter.getRouter()); // ✅ Correct
+app.use("/admin/queues", serverAdapter.getRouter());
 
 // Serve a simple HTML page
 app.get("/", (req, res) => {
@@ -83,6 +84,7 @@ app.post("/send-email", async (req, res) => {
   `);
 });
 
-app.listen(3000, () => {
-  console.log("🚀 Server running on http://localhost:3000");
+const PORT = parseInt(process.env.PORT, 10) || 3000;
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });

@@ -1,10 +1,18 @@
 // cleanCartQueue.js
 const Queue = require("bull");
 const { PrismaClient } = require("@prisma/client"); // example with Prisma
+require("dotenv").config();
+
 const prisma = new PrismaClient();
 
+const redisConfig = {
+  host: process.env.REDIS_HOST || "127.0.0.1",
+  port: parseInt(process.env.REDIS_PORT, 10) || 6379,
+  password: process.env.REDIS_PASSWORD || undefined,
+};
+
 const cleanCartQueue = new Queue("cleanCartQueue", {
-  connection: { host: "127.0.0.1", port: 6379 },
+  connection: redisConfig,
 });
 
 // Worker to process the job

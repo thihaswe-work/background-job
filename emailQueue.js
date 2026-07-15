@@ -1,15 +1,15 @@
 // emailQueue.js
 const Queue = require("bull");
+require("dotenv").config();
 
-// Create queue (connects to redis on 127.0.0.1:6379 by default)
-// const emailQueue = new Queue("emailQueue");
+const redisConfig = {
+  host: process.env.REDIS_HOST || "127.0.0.1",
+  port: parseInt(process.env.REDIS_PORT, 10) || 6379,
+  password: process.env.REDIS_PASSWORD || undefined,
+};
 
 const emailQueue = new Queue("emailQueue", {
-  connection: {
-    host: "127.0.0.1",
-    port: 6379,
-    password: "", // optional
-  },
+  connection: redisConfig,
 });
 
 // Worker: a background processor
